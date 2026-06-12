@@ -1,0 +1,38 @@
+/* App-level styles */
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(173 80% 31% / 0.05) 0%, hsl(243 75% 59% / 0.05) 50%, hsl(27 96% 55% / 0.05) 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 148, 136, 0.1);
+}
+
+.chat-bubble-user {
+  background: linear-gradient(135deg, hsl(173 80% 31%), hsl(173 70% 25%));
+  color: white;
+  border-radius: 18px 18px 4px 18px;
+}
+
+.chat-bubble-ai {
+  background: linear-gradient(135deg, hsl(172 30% 95%), hsl(172 30% 98%));
+  border-radius: 18px 18px 18px 4px;
+}
+
+.grade-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.grade-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(13, 148, 136, 0.15);
+}
+
+.route-card {
+  transition: all 0.3s ease;
+}
+
+.route-card:hover {
+  transform: translateX(4px);
+}
