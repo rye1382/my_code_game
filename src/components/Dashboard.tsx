@@ -98,7 +98,7 @@ export default function Dashboard({
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 py-6">
         {activeTab === 'chat' && <AIChatPanel grade={grade} />}
         {activeTab === 'industry' && <IndustryExplorer industries={industries} positions={positions} />}
-        {activeTab === 'roadmap' && <GrowthRoadmap routes={routes} grade={grade} color={color} />}
+        {activeTab === 'roadmap' && <GrowthRoadmap routes={routes} grade={grade} color={color} industries={industries} />}
         {activeTab === 'news' && <CampusNewsPanel news={news} grade={grade} />}
       </main>
     </div>

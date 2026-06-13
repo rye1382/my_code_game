@@ -20,6 +20,138 @@
   border-radius: 18px 18px 18px 4px;
 }
 
+/* ==================== AI Markdown Content ==================== */
+
+.ai-markdown-content p {
+  margin: 0;
+}
+
+.ai-markdown-content p + p {
+  margin-top: 0.5em;
+}
+
+.ai-markdown-content strong {
+  font-weight: 600;
+  color: hsl(173 80% 28%);
+}
+
+.ai-markdown-content em {
+  font-style: italic;
+  color: hsl(173 40% 40%);
+}
+
+/* Code */
+.ai-markdown-content .ai-inline-code {
+  background: hsl(173 20% 90%);
+  color: hsl(173 80% 25%);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.ai-markdown-content .ai-code {
+  background: hsl(179 76% 8%);
+  color: hsl(172 30% 90%);
+  padding: 0.75em 1em;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.5em 0;
+  font-size: 0.8em;
+  line-height: 1.5;
+}
+
+.ai-markdown-content .ai-code code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+/* Table */
+.ai-markdown-content .ai-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  font-size: 0.8em;
+}
+
+.ai-markdown-content .ai-table th {
+  background: hsl(173 80% 31% / 0.1);
+  color: hsl(173 80% 25%);
+  font-weight: 600;
+  padding: 0.5em 0.75em;
+  text-align: left;
+  border-bottom: 2px solid hsl(173 50% 80%);
+}
+
+.ai-markdown-content .ai-table td {
+  padding: 0.4em 0.75em;
+  border-bottom: 1px solid hsl(173 20% 88%);
+}
+
+.ai-markdown-content .ai-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Checkbox */
+.ai-markdown-content .ai-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.2em 0;
+}
+
+.ai-markdown-content .ai-checkbox .ai-checkbox-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid hsl(173 30% 70%);
+  border-radius: 4px;
+  font-size: 10px;
+  color: hsl(173 80% 31%);
+  flex-shrink: 0;
+}
+
+.ai-markdown-content .ai-checkbox.checked .ai-checkbox-box {
+  background: hsl(173 80% 31%);
+  border-color: hsl(173 80% 31%);
+  color: white;
+}
+
+.ai-markdown-content .ai-checkbox.checked span:last-child {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Quote */
+.ai-markdown-content .ai-quote {
+  border-left: 3px solid hsl(27 96% 55%);
+  padding: 0.3em 0.75em;
+  margin: 0.5em 0;
+  background: hsl(27 96% 55% / 0.05);
+  border-radius: 0 4px 4px 0;
+  color: hsl(173 30% 35%);
+  font-style: italic;
+}
+
+/* Horizontal Rule */
+.ai-markdown-content .ai-hr {
+  border: none;
+  border-top: 1px solid hsl(173 20% 85%);
+  margin: 0.75em 0;
+}
+
+/* Chat bubble user also gets markdown but simplified */
+.chat-bubble-user .ai-markdown-content strong {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.chat-bubble-user .ai-markdown-content .ai-inline-code {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+/* ==================== Grade Card ==================== */
 .grade-card {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -29,10 +161,466 @@
   box-shadow: 0 12px 40px rgba(13, 148, 136, 0.15);
 }
 
+/* ==================== Route Card ==================== */
 .route-card {
   transition: all 0.3s ease;
 }
 
 .route-card:hover {
   transform: translateX(4px);
+}
+
+/* ==================== Thinking Process ==================== */
+
+.thinking-process-container {
+  background: linear-gradient(135deg, hsl(250 40% 98%), hsl(250 20% 96%));
+  border: 1px solid hsl(250 30% 88%);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: thinking-appear 0.3s ease;
+}
+
+@keyframes thinking-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.thinking-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: hsl(250 40% 35%);
+  transition: background 0.2s;
+}
+
+.thinking-header:hover {
+  background: hsl(250 20% 93%);
+}
+
+.thinking-steps {
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
+  max-height: 500px;
+  opacity: 1;
+  padding: 0 14px 10px;
+}
+
+.thinking-steps.collapsed {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Step Row */
+.thinking-step-row {
+  display: flex;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.thinking-step-row + .thinking-step-row {
+  margin-top: 2px;
+}
+
+/* Timeline */
+.thinking-step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.thinking-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.thinking-dot.pending {
+  background: hsl(250 15% 90%);
+  color: hsl(250 10% 65%);
+}
+
+.thinking-dot.active {
+  background: hsl(250 80% 92%);
+  color: hsl(250 70% 50%);
+  box-shadow: 0 0 0 3px hsl(250 70% 50% / 0.15);
+  animation: dot-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px hsl(250 70% 50% / 0.15); }
+  50% { box-shadow: 0 0 0 6px hsl(250 70% 50% / 0.05); }
+}
+
+.thinking-dot.completed {
+  background: hsl(142 70% 90%);
+  color: hsl(142 70% 40%);
+}
+
+.thinking-line {
+  width: 2px;
+  flex: 1;
+  min-height: 12px;
+  background: hsl(250 15% 85%);
+  margin: 2px 0;
+  transition: background 0.3s ease;
+}
+
+.thinking-line.completed {
+  background: hsl(142 50% 75%);
+}
+
+/* Step Content */
+.thinking-step-content {
+  flex: 1;
+  padding-bottom: 8px;
+  min-width: 0;
+  transition: opacity 0.3s ease;
+}
+
+.thinking-step-content.active {
+  animation: step-highlight 1.5s ease-in-out infinite;
+}
+
+@keyframes step-highlight {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* ==================== 增强推理链样式 ==================== */
+
+/* 上下文摘要 */
+.thinking-context-summary {
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  background: hsl(250 20% 93% / 0.6);
+  border-radius: 6px;
+  border-left: 2px solid hsl(250 30% 80%);
+}
+
+/* 推理阶段标签 */
+.thinking-category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0.5px 5px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 500;
+  border: 1px solid;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+/* 子步骤展示 */
+.thinking-substeps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 5px;
+  padding-left: 2px;
+}
+
+.thinking-substep {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  color: hsl(250 20% 55%);
+  background: hsl(250 15% 94%);
+  padding: 1px 6px;
+  border-radius: 3px;
+  animation: substep-fade-in 0.3s ease;
+}
+
+@keyframes substep-fade-in {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.thinking-substep-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: hsl(250 40% 65%);
+  flex-shrink: 0;
+}
+
+/* 阶段统计条 */
+.thinking-category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed hsl(250 15% 85%);
+}
+
+.thinking-category-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.thinking-category-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 思考面板折叠区扩大 */
+.thinking-steps {
+  max-height: 800px;
+}
+
+/* ==================== AI回复中的推理链 ==================== */
+
+.ai-reasoning-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, hsl(250 30% 97%), hsl(250 15% 99%));
+  border: 1px solid hsl(250 20% 90%);
+  border-radius: 8px;
+  font-size: 10px;
+  color: hsl(250 20% 55%);
+  line-height: 1.5;
+}
+
+.ai-reasoning-label {
+  font-weight: 600;
+  color: hsl(250 40% 45%);
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+/* ==================== Image Upload ==================== */
+
+/* 待发送图片预览 */
+.img-preview-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.img-preview-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 拖拽上传区域高亮 */
+.img-drop-zone {
+  transition: all 0.25s ease;
+}
+
+.img-drop-zone.active {
+  background: hsl(173 80% 31% / 0.04);
+  border-color: hsl(173 80% 31% / 0.3);
+  box-shadow: 0 0 0 3px hsl(173 80% 31% / 0.08);
+}
+
+/* 消息中的图片悬停效果 */
+.msg-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.msg-image-wrapper:hover {
+  transform: scale(1.02);
+}
+
+.msg-image-wrapper img {
+  display: block;
+  transition: filter 0.2s ease;
+}
+
+.msg-image-wrapper:hover img {
+  filter: brightness(0.95);
+}
+
+/* 图片加载占位 */
+.img-loading-placeholder {
+  background: linear-gradient(110deg, hsl(173 20% 92%) 30%, hsl(173 20% 96%) 50%, hsl(173 20% 92%) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==================== File Upload ==================== */
+
+/* 文件预览项 */
+.file-preview-item {
+  transition: all 0.2s ease;
+}
+
+.file-preview-item:hover {
+  background: hsl(173 20% 93%);
+  border-color: hsl(173 40% 80%);
+}
+
+/* 文件预览图标 */
+.file-preview-icon {
+  background: linear-gradient(135deg, hsl(27 96% 55% / 0.12), hsl(27 80% 50% / 0.08));
+  color: hsl(27 90% 45%);
+}
+
+/* 消息中的文件附件样式 */
+.msg-file-attachment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.msg-file-attachment:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* 文件类型标签 */
+.file-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.file-type-badge.pdf { background: hsl(0 70% 90%); color: hsl(0 70% 40%); }
+.file-type-badge.word { background: hsl(210 70% 90%); color: hsl(210 70% 40%); }
+.file-type-badge.txt { background: hsl(150 50% 90%); color: hsl(150 50% 30%); }
+.file-type-badge.markdown { background: hsl(270 50% 90%); color: hsl(270 50% 40%); }
+.file-type-badge.excel { background: hsl(120 50% 90%); color: hsl(120 40% 30%); }
+.file-type-badge.ppt { background: hsl(30 70% 90%); color: hsl(30 70% 40%); }
+.file-type-badge.json { background: hsl(50 60% 90%); color: hsl(50 60% 30%); }
+
+/* ==================== Camera & Video Call ==================== */
+
+/* 拍照闪光效果 */
+.camera-flash {
+  animation: flash 0.15s ease-out;
+}
+
+@keyframes flash {
+  0% { opacity: 1; background: white; }
+  100% { opacity: 0; background: transparent; }
+}
+
+/* 淡入动画 */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* 视频通话本地画面 */
+.video-call-local {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 视频通话字幕 */
+.video-call-subtitle {
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  padding: 20px 16px 8px;
+}
+
+/* ==================== Voice TTS ==================== */
+
+/* 语音朗读按钮动画 */
+.voice-btn-playing {
+  position: relative;
+}
+
+.voice-btn-playing::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 6px;
+  border: 1.5px solid hsl(173 80% 36%);
+  animation: voice-ripple 1.5s ease-out infinite;
+}
+
+@keyframes voice-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* 朗读中波形指示器 */
+.voice-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 12px;
+  margin-left: 2px;
+}
+
+.voice-wave-bar {
+  width: 2px;
+  background: hsl(173 80% 36%);
+  border-radius: 1px;
+  animation: voice-wave 0.8s ease-in-out infinite;
+}
+
+.voice-wave-bar:nth-child(1) { animation-delay: 0s; height: 4px; }
+.voice-wave-bar:nth-child(2) { animation-delay: 0.1s; height: 8px; }
+.voice-wave-bar:nth-child(3) { animation-delay: 0.2s; height: 12px; }
+.voice-wave-bar:nth-child(4) { animation-delay: 0.3s; height: 6px; }
+
+@keyframes voice-wave {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* 朗读中气泡高亮边框 */
+.chat-bubble-ai.speaking {
+  box-shadow: 0 0 0 2px hsl(173 80% 36% / 0.3), 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
 }

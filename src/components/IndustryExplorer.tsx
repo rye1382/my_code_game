@@ -3,7 +3,20 @@ import type { Industry, JobPosition } from '../types';
 import {
   Brain, Cloud, Gamepad2, Users, Landmark, Palette,
   Code2, Lightbulb, Cpu, BarChart3, PencilRuler,
-  Search, ChevronRight, ArrowLeft, GraduationCap,
+  MessageSquare, Camera, Workflow, Server, Monitor,
+  Database, Puzzle, Brush, Wand, Layout, Smartphone,
+  TrendingUp, Shield, ShieldAlert, Link, Wallet,
+  Search, Sparkles,
+  ShoppingBag, Megaphone, Building2, Film, GraduationCap,
+  Radio, Heart, Car, Briefcase,
+  ChevronRight, ArrowLeft,
+  Microscope, Lock, Terminal, ShoppingCart, Truck, Store,
+  Video, Target, Handshake, Smile, Clapperboard, PenTool,
+  Copyright, BookOpen, Users as UsersIcon, Stethoscope, Activity,
+  Map, Navigation, UserPlus, DollarSign, Scale, Building,
+  Network, Container, GitFork, FileSearch, BrainCircuit,
+  Award, Eye, Box, Settings2, Wand as WandIcon,
+  Sun, Crosshair, Rocket, Pyramid,
 } from 'lucide-react';
 
 interface IndustryExplorerProps {
@@ -12,11 +25,24 @@ interface IndustryExplorerProps {
 }
 
 const industryIconMap: Record<string, React.ElementType> = {
-  Brain, Cloud, Gamepad2, Users, Landmark, Palette,
+  Brain, Cloud, Gamepad2, Shield, Users, ShoppingBag, Megaphone,
+  Landmark, Building2, Film, GraduationCap, Radio, Heart, Car,
+  Palette, Briefcase,
 };
 
 const positionIconMap: Record<string, React.ElementType> = {
   Code2, Lightbulb, Cpu, BarChart3, PencilRuler, Gamepad2,
+  MessageSquare, Camera, Workflow, Server, Monitor, Database,
+  Puzzle, Brush, Wand, Layout, Smartphone, TrendingUp,
+  Shield, ShieldAlert, Link, Wallet, Palette,
+  Search, Sparkles,
+  Microscope, Lock, Terminal, ShoppingCart, Truck, Store,
+  Video, Target, Handshake, Smile, Clapperboard, PenTool,
+  Copyright, BookOpen, UsersIcon, Stethoscope, Activity,
+  Map, Navigation, UserPlus, DollarSign, Scale, Building,
+  Network, Container, GitFork, FileSearch, BrainCircuit,
+  Award, Eye, Box, Settings2, WandIcon,
+  Sun, Crosshair, Rocket, Pyramid, Cloud,
 };
 
 export default function IndustryExplorer({ industries, positions }: IndustryExplorerProps) {
